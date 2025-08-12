@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "o5S2h25uqDHLtbK7aGKPqJLUXnd2iydXAq0p733pEGw=",
+  "Source": "PaoCoffee.Api",
+  "BasePath": "_content/PaoCoffee.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

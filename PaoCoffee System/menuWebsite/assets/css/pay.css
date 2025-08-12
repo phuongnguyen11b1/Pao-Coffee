@@ -1,0 +1,109 @@
+/* CSS cho trang thanh toán */
+.pay-category {
+  display: none;
+}
+
+#paywait {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.paying__tab {
+  margin-top: 20px;
+}
+
+.paying__tab-btn {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.paying__tab-text {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  margin: 10px 0;
+}
+
+.qrchuyenkhoan {
+  width: 200px;
+  height: 200px;
+  margin: 20px 0;
+}
+
+.paying__summary-btn {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.paydone__tab {
+  margin-top: 20px;
+}
+
+.paydone__total {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.paydone__tab-text {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  margin: 10px 0;
+}
+
+.paydone__summary-btn {
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 739px) {
+  .paying__tab-btn {
+    flex-direction: column;
+  }
+
+  .paying__summary-btn {
+    flex-direction: column;
+  }
+}
+
+/* Style cho tab thanh toán */
+.pay-tabs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.pay-tab-item {
+  margin-right: 10px;
+}
+
+.pay-tab-link {
+  display: block;
+  padding: 10px 20px;
+  background: #f5f5f5;
+  border-radius: 4px 4px 0 0;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.pay-tab-link:hover {
+  background: #e0e0e0;
+}
+
+.pay-tab-link.active {
+  background: #4CAF50;
+  color: white;
+}
+
+/* Style cho đơn hàng đã thanh toán */
+.order-item-row {
+  transition: all 0.3s ease;
+}
+
+.order-item-row:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+}

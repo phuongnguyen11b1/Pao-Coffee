@@ -1,0 +1,2 @@
+D:/Workspace/VS code/Thesis/PaoCoffee/pao_coffee_app/android/app/.cxx/Debug/2g2h1b2i/x86_64/CMakeFiles/edit_cache.dir
+D:/Workspace/VS code/Thesis/PaoCoffee/pao_coffee_app/android/app/.cxx/Debug/2g2h1b2i/x86_64/CMakeFiles/rebuild_cache.dir

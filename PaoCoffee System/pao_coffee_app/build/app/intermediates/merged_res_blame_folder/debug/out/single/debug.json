@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-mdpi_icon.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-mdpi/icon.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "droid.com.tls.kiemsoatsl.app-merged_res-52:/drawable-v21_launch_background.xml.flat",
+        "source": "droid.com.tls.kiemsoatsl.app-main-47:/drawable-v21/launch_background.xml"
+    }
+]

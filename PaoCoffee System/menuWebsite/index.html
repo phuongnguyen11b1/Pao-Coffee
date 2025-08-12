@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pao Coffee Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="/assets/imgs/WebIcon.svg" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/grid.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <script
+      src="https://kit.fontawesome.com/30d0976aea.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Thêm JS -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="./assets/js/cart.storage.js"></script>
+    <script src="./assets/js/app.js"></script>
+
+    <div class="app">
+      <header class="header">
+        <div class="grid wide">
+          <nav class="header__navbar hide-on-mobile-tablet">
+            <ul class="header__navbar-list">
+              <li class="header__navbar-item header__navbar-item--separate">
+                Pao Coffee phục vụ mỗi ngày!
+              </li>
+              <li class="header__navbar-item">
+                <span class="no-pointer">Kết nối với chúng tôi</span>
+                <a
+                  class="header__navbar-icon-link"
+                  href="https://www.facebook.com/PaoCoffeeHG"
+                >
+                  <i class="header__navbar-icon fa-brands fa-facebook"></i>
+                </a>
+              </li>
+            </ul>
+
+            <ul class="header__navbar-list">
+              <li class="header__navbar-item show-noti">
+                <a href="index.html" class="header__navbar-item-link">
+                  <i class="header__navbar-icon fa-solid fa-mug-saucer"></i>
+                  Đặt món Bàn 1
+                </a>
+              </li>
+              <li class="header__navbar-item show-noti">
+                <a href="tracking.html" class="header__navbar-item-link">
+                  <i class="header__navbar-icon fa-regular fa-bell"></i>
+                  Theo dõi đơn hàng
+                </a>
+              </li>
+              <li class="header__navbar-item">
+                <a href="pay.html" class="header__navbar-item-link">
+                  <i class="header__navbar-icon fa-solid fa-wallet"></i>
+                  Thanh toán
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- header with search -->
+          <div class="header-with-search">
+            <label for="mobile-search-checkbox" class="header__mobile-search">
+              <i
+                class="header__mobile-search-icon fa-solid fa-magnifying-glass"
+              ></i>
+            </label>
+            <div class="header__logo hide-on-tablet">
+              <a href="index.html" class="header__logo-link">
+                <img
+                  src="./assets/imgs/PaoLogo.svg"
+                  alt="Logo"
+                  class="header__logo-img"
+                />
+              </a>
+            </div>
+
+            <input
+              type="checkbox"
+              hidden
+              id="mobile-search-checkbox"
+              class="header__search-checkbox"
+            />
+
+            <div class="header__search">
+              <div class="header__search-input-wrap">
+                <input
+                  type="text"
+                  class="header__search-input"
+                  placeholder="Tìm kiếm món ưa thích"
+                />
+
+                <!-- Search history -->
+                <div class="header__search-history">
+                  <h3 class="history-header">Lịch sử tìm kiếm</h3>
+                  <ul class="history-list"></ul>
+                </div>
+              </div>
+
+              <button class="header__search-btn">
+                <i
+                  class="header__search-btn-icon fa-solid fa-magnifying-glass"
+                ></i>
+              </button>
+            </div>
+
+            <!-- Cart layout -->
+            <div class="header__cart">
+              <div class="header__cart-wrap">
+                <a href="#" class="cart" onclick="toggleCartPopup()">
+                  <i class="header__cart-icon fa-solid fa-cart-shopping"></i>
+                  <span class="header__cart-count" id="header__cart-count"
+                    >0</span
+                  >
+                </a>
+
+                <!-- no-cart: class: no-cart -->
+                <div class="header__cart-list">
+                  <div class="header__cart-heading">
+                    <h4>Sản phẩm đã thêm</h4>
+                  </div>
+                  <img
+                    src="./assets/imgs/no_cart.png"
+                    alt=""
+                    class="no-cart-img"
+                  />
+                  <span class="no-cart-msg">Chưa có sản phẩm</span>
+
+                  <ul class="header__cart-list-item"></ul>
+
+                  <div class="header__cart-sum">
+                    <p class="header__cart-total">Tổng thanh toán: 0đ</p>
+                    <a
+                      href="#"
+                      class="header__cart-view btn btn--primary js-order-confirm"
+                      >Đặt đơn</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="header__sort-bar">
+          <li class="header__sort-item header__sort-item--active">
+            <a href="" class="header__sort-link">
+              <i class="fa-solid fa-mug-saucer"></i>
+              Đặt món Bàn 1
+            </a>
+          </li>
+          <li class="header__sort-item">
+            <a href="tracking.html" class="header__sort-link">
+              <i class="fa-solid fa-bell"></i>
+              Theo dõi đơn
+            </a>
+          </li>
+          <li class="header__sort-item">
+            <a href="pay.html" class="header__sort-link">
+              <i class="fa-solid fa-wallet"></i>
+              Thanh toán
+            </a>
+          </li>
+        </ul>
+      </header>
+
+      <div class="app__container">
+        <div class="grid wide">
+          <div class="row sm-gutter app__content">
+            <div class="col l-2 m-0 c-0">
+              <nav class="category">
+                <h3 class="category__heading">Danh mục</h3>
+
+                <ul class="category-list" id="category-list-pc">
+                  <li class="category-item category-item--active">
+                    <a href="#caphephin" class="category-item__link"
+                      >Cà phê phin</a
+                    >
+                  </li>
+                  <li class="category-item">
+                    <a href="#caphemay" class="category-item__link"
+                      >Cà phê máy</a
+                    >
+                  </li>
+                  <li class="category-item">
+                    <a href="#suachua" class="category-item__link">Sữa chua</a>
+                  </li>
+                  <li class="category-item">
+                    <a href="#tra" class="category-item__link">Trà</a>
+                  </li>
+                  <li class="category-item">
+                    <a href="#nuocep" class="category-item__link">Nước ép</a>
+                  </li>
+                  <li class="category-item">
+                    <a href="#sinhto" class="category-item__link">Sinh tố</a>
+                  </li>
+                  <li class="category-item">
+                    <a href="#doanvat" class="category-item__link">Đồ ăn vặt</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col l-10 m-12 c-12">
+              <!-- Danh muc sp mobile -->
+              <nav class="mobile-category">
+                <ul
+                  class="mobile-category__list"
+                  id="category-list-mobile"
+                ></ul>
+              </nav>
+
+              <div class="home-product">
+                <div
+                  class="row sm-gutter"
+                  id="product-categories-container"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="grid wide footer__content">
+          <div class="row">
+            <div class="col l-2-4 m-4 c-6">
+              <h3 class="footer__heading">Chăm sóc khách hàng</h3>
+              <ul class="footer-list">
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Trung tâm trợ giúp</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Hướng dẫn mua hàng</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Hướng dẫn thanh toán</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col l-2-4 m-4 c-6">
+              <h3 class="footer__heading">Về Pao Coffee</h3>
+              <ul class="footer-list">
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Giới thiệu</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Tuyển dụng</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Điều khoản</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col l-2-4 m-4 c-6">
+              <h3 class="footer__heading">Danh sách chi nhánh</h3>
+              <ul class="footer-list">
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Pao Coffee Hà Giang</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Pao Coffee Tân Quang</a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">Trạm dừng nghỉ Pao 78</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col l-2-4 m-4 c-6">
+              <h3 class="footer__heading">Theo dõi chúng tôi</h3>
+              <ul class="footer-list">
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">
+                    <i class="footer-item__icon fa-brands fa-facebook"></i>
+                    Facebook
+                  </a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">
+                    <i class="footer-item__icon fa-brands fa-instagram"></i>
+                    Instagram
+                  </a>
+                </li>
+                <li class="footer-item">
+                  <a href="" class="footer-item__link">
+                    <i class="footer-item__icon fa-brands fa-linkedin"></i>
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="col l-2-4 m-8 c-12">
+              <h3 class="footer__heading">Gửi ý kiến phản hồi</h3>
+              <div class="footer__download">
+                <img
+                  src="assets/imgs/QRfeedback.png"
+                  alt="Download QR"
+                  class="footer__download-qr"
+                />
+                <div class="footer__download-apps">
+                  <a href="" class="footer__download-apps-img-link">
+                    <img
+                      src="assets/imgs/messenger.png"
+                      alt="Messenger"
+                      class="footer__download-apps-img"
+                    />
+                  </a>
+                  <a href="" class="footer__download-apps-img-link">
+                    <img
+                      src="assets/imgs/zalo.png"
+                      alt="Zalo"
+                      class="footer__download-apps-img"
+                    />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <div class="grid wide">
+            <p class="footer__text">
+              © 2025 - Phát triển bởi Nguyễn Hạnh Phương
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal nhập ttin khách -->
+    <div class="modal js-modal">
+      <div class="modal-container js-modal-container">
+        <div class="modal-close js-modal-close">
+          <i class="ti-close"></i>
+        </div>
+
+        <header class="modal-header">
+          <i class="modal-heading-icon ti-bag"></i>
+          THÔNG TIN KHÁCH HÀNG
+        </header>
+
+        <div class="modal-body">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 16px;
+              margin-bottom: 20px;
+              justify-content: space-between;
+            "
+          >
+            <div
+              class="header__cart-select-table"
+              style="margin-bottom: 0; display: flex; align-items: center"
+            >
+              <label
+                for="order__table"
+                class="modal-label"
+                style="min-width: 70px; margin-bottom: 0"
+                >Chọn bàn:</label
+              >
+              <input
+                id="order__table_name"
+                type="text"
+                class="modal-input"
+                value="Bàn 1"
+                style="
+                  width: 110px;
+                  min-width: 80px;
+                  height: 32px;
+                  font-size: 15px;
+                  padding: 2px 8px;
+                  margin-bottom: 0;
+                "
+                readonly
+              />
+            </div>
+            <div
+              class="header__cart-select-option"
+              style="margin-bottom: 0; display: flex; align-items: center"
+            >
+              <label
+                for="order__type"
+                class="modal-label"
+                style="min-width: 110px; margin-bottom: 0"
+                >Chọn loại đơn hàng:</label
+              >
+              <div class="select-option" style="margin-right: 8px">
+                <input type="radio" id="usehere" name="orderType" checked />
+                <label for="usehere">Dùng tại quán</label>
+              </div>
+              <div class="select-option">
+                <input type="radio" id="takeaway" name="orderType" />
+                <label for="takeaway">Đặt mang về</label>
+              </div>
+            </div>
+          </div>
+
+          <label for="order__user-name" class="modal-label">
+            Nhập tên khách hàng
+          </label>
+          <input
+            id="order__user-name"
+            type="text"
+            class="modal-input"
+            placeholder="Tên khách hàng"
+          />
+
+          <label for="order__phone-number" class="modal-label">
+            Nhập số điện thoại
+          </label>
+          <input
+            id="order__phone-number"
+            type="tel"
+            class="modal-input"
+            placeholder="Số điện thoại"
+          />
+          <label for="order__user-note" class="modal-label">
+            Ghi chú đơn hàng
+          </label>
+          <input
+            id="order__user-note"
+            type="text"
+            class="modal-input"
+            placeholder="Ghi chú đơn hàng tại đây"
+          />
+
+          <button id="order-confirm">
+            Xác nhận đặt hàng <i class="ti-check"></i>
+          </button>
+        </div>
+
+        <footer class="modal-footer">
+          <p class="modal-help"><a href="">Liên hệ nhân viên</a></p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- JS cho Modal -->
+    <script>
+      const buyBtns = document.querySelectorAll(".js-order-confirm");
+      const modal = document.querySelector(".js-modal");
+      const modalClose = document.querySelector(".js-modal-close");
+      const modalContainer = document.querySelector(".js-modal-container");
+
+      //Hàm hiển thị modal (thêm class open vào modal)
+      function showOrderModal() {
+        modal.classList.add("open");
+      }
+
+      //Hàm ẩn modal (gỡ class open của modal)
+      function hideOrderModal() {
+        modal.classList.remove("open");
+      }
+
+      //lặp qua từng thẻ button và nghe hành vi click
+      for (const buyBtn of buyBtns) {
+        buyBtn.addEventListener("click", showOrderModal);
+      }
+
+      //nghe hành vi click vào nút button close
+      modalClose.addEventListener("click", hideOrderModal);
+
+      modal.addEventListener("click", hideOrderModal);
+      modalContainer.addEventListener("click", function (event) {
+        event.stopPropagation();
+      });
+
+      // Lấy danh sách bàn từ backend và render vào select
+      function loadTables() {
+        fetch("http://localhost:5011/api/Table")
+          .then((res) => res.json())
+          .then((tables) => {
+            const tableSelect = document.getElementById("order__table");
+            tableSelect.innerHTML = "";
+            tables.forEach((table, idx) => {
+              const opt = document.createElement("option");
+              opt.value = table.tableID || table.TableID;
+              opt.textContent =
+                table.name ||
+                table.Name ||
+                `Bàn ${table.tableID || table.TableID}`;
+              if (idx === 0) opt.selected = true;
+              tableSelect.appendChild(opt);
+            });
+          });
+      }
+      loadTables();
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("http://localhost:5011/api/Category")
+          .then((response) => response.json())
+          .then((categories) => {
+            // Render PC
+            const pcList = document.getElementById("category-list-pc");
+            pcList.innerHTML = "";
+            categories.forEach((cat, idx) => {
+              const catIdStr = (cat.name || cat.Name)
+                .toLowerCase()
+                .replace(/\s/g, "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+              const href = "#" + catIdStr;
+              pcList.innerHTML += `
+          <li class="category-item${idx === 0 ? " category-item--active" : ""}">
+            <a href="${href}" class="category-item__link">${cat.name}</a>
+          </li>
+        `;
+            });
+
+            // Render Mobile
+            const mobileList = document.getElementById("category-list-mobile");
+            mobileList.innerHTML = "";
+            categories.forEach((cat, idx) => {
+              const catIdStr = (cat.name || cat.Name)
+                .toLowerCase()
+                .replace(/\s/g, "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+              const href = "#" + catIdStr;
+              mobileList.innerHTML += `
+          <li class="mobile-category__item">
+            <a href="${href}" class="mobile-category__link${
+                idx === 0 ? " category-item-mobile-active" : ""
+              }">
+              <span class="mobile-category__name">${cat.name}</span>
+            </a>
+          </li>
+        `;
+            });
+          })
+          .catch((err) => {
+            document.getElementById("category-list-pc").innerHTML =
+              "<li>Lỗi tải danh mục</li>";
+            document.getElementById("category-list-mobile").innerHTML =
+              "<li>Lỗi tải danh mục</li>";
+            console.error(err);
+          });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("http://localhost:5011/api/Category")
+          .then((res) => res.json())
+          .then((categories) => {
+            const container = document.getElementById(
+              "product-categories-container"
+            );
+            container.innerHTML = "";
+            categories.forEach((cat) => {
+              const catId = cat.categoryID || cat.CategoryID || cat.id;
+              const catName = cat.name || cat.Name;
+              const section = document.createElement("div");
+              section.className = "product-category";
+              section.id = catName
+                .toLowerCase()
+                .replace(/\s/g, "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+              section.innerHTML = `
+          <div class="col l-12 m-12 c-12">
+            <h2 class="category-title">${catName}</h2>
+          </div>
+          <div class="product-list row sm-gutter" data-category-id="${catId}"></div>
+        `;
+              container.appendChild(section);
+
+              const listDiv = section.querySelector(".product-list");
+              const catProducts = cat.Products || cat.products || [];
+              catProducts.forEach((product) => {
+                const prodName = product.name || product.Name;
+                let prodImg = product.imageURL || product.ImageURL;
+                if (
+                  !prodImg ||
+                  prodImg === "null" ||
+                  prodImg === "undefined" ||
+                  prodImg.trim() === ""
+                ) {
+                  prodImg = "assets/imgs/menu/noproduct.jpg";
+                }
+                console.log("Product:", prodName, "| Image:", prodImg);
+                const prodPrice = product.price || product.Price || 0;
+                let imgTag = "";
+                if (prodImg.startsWith("assets/")) {
+                  imgTag = `<img src="${prodImg}" alt="" class="home-product-item__img" />`;
+                } else {
+                  imgTag = `<img src="http://localhost:5011/api/ImageProxy?url=${encodeURIComponent(
+                    prodImg
+                  )}" alt="" class="home-product-item__img" />`;
+                }
+                listDiv.innerHTML += `
+            <div class="col l-2-4 m-4 c-6">
+              <a class="home-product-item" href="#" data-id="${
+                product.ProductID || product.productID || product.id
+              }">
+                ${imgTag}
+                <h4 class="home-product-item__name">${prodName}</h4>
+                <div class="home-product-item__price">
+                  <span class="home-product-item__price-current">₫${prodPrice.toLocaleString(
+                    "vi-VN"
+                  )}</span>
+                  <span class="home-product-item__add">
+                    <i class="home-product-item__add-icon fa-solid fa-circle-plus"></i>
+                  </span>
+                  <div class="home-product-item__added" style="display: none">
+                    <span class="home-product-item__minus">
+                      <i class="home-product-item__minus-icon fa-solid fa-circle-minus"></i>
+                    </span>
+                    <span class="home-product-item__qnt-current">1</span>
+                    <span class="home-product-item__add">
+                      <i class="home-product-item__add-icon fa-solid fa-circle-plus"></i>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          `;
+              });
+            });
+          });
+      });
+    </script>
+  </body>
+</html>

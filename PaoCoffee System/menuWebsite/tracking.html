@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./assets/css/tracking-custom.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pao Coffee Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="/assets/imgs/WebIcon.svg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/grid.css">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/css/tracking.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://kit.fontawesome.com/30d0976aea.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Thêm JS -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <script src="./assets/js/cart.storage.js"></script>
+    <script src="./assets/js/api.js"></script>
+    <script src="./assets/js/tracking.js"></script>
+
+    <div class="app">
+        <header class="header">
+            <div class="grid wide">
+                <nav class="header__navbar hide-on-mobile-tablet">
+                    <ul class="header__navbar-list">
+                        <li class="header__navbar-item header__navbar-item--separate">
+                            Pao Coffee phục vụ mỗi ngày!
+
+                            <!-- header QR Code  -->
+                            <!-- <div class="header__qr">
+                                <img src="./assets/imgs/qrcode.png" alt="QR code" class="header__qr-img">
+                                <div class="header__qr-apps">
+                                    <img src="./assets/imgs/gg_play.png" alt="Google Play" class="header__qr-apps-img">
+                                    <img src="./assets/imgs/app_store.png" alt="App Store" class="header__qr-apps-img">
+                                </div>
+                            </div> -->
+
+                        </li>
+                        <li class="header__navbar-item">
+                            <span class="no-pointer">Kết nối với chúng tôi</span>
+                            <a class="header__navbar-icon-link" href="https://www.facebook.com/PaoCoffeeHG">
+                                <i class="header__navbar-icon fa-brands fa-facebook"></i>
+                            </a>
+                        </li>
+                    </ul>
+    
+                    <ul class="header__navbar-list">
+                        <li class="header__navbar-item show-noti">
+                            <a href="index.html" class="header__navbar-item-link">
+                                <i class="header__navbar-icon fa-solid fa-mug-saucer"></i>
+                                Đặt món Bàn 1
+                            </a> 
+                        </li>
+                        <li class="header__navbar-item show-noti">
+                            <a href="tracking.html" class="header__navbar-item-link">
+                                <i class="header__navbar-icon fa-regular fa-bell"></i>
+                                Theo dõi đơn hàng
+                            </a> 
+                        </li>
+                        <li class="header__navbar-item">
+                            <a href="pay.html" class="header__navbar-item-link">
+                                <i class="header__navbar-icon fa-solid fa-wallet"></i>
+                                Thanh toán
+                            </a>
+                        </li>
+                    </ul>
+
+
+                </nav>
+
+                <!-- header with search -->
+                <div class="header-with-search">
+                    <label for="mobile-search-checkbox" class="header__mobile-search">
+                        <i class="header__mobile-search-icon fa-solid fa-magnifying-glass"></i>
+                    </label>
+                    <div class="header__logo hide-on-tablet">
+                        <a href="index.html" class="header__logo-link">
+                            <img src="./assets/imgs/PaoLogo.svg" alt="Logo" class="header__logo-img">
+                        </a>
+                    </div>
+
+                    <input type="checkbox" hidden id="mobile-search-checkbox" class="header__search-checkbox">
+
+                    <div class="header__search">
+                        <div class="header__search-input-wrap">
+                            <input type="text" class="header__search-input" placeholder="Tìm kiếm món ưa thích">
+                            
+                            <!-- Search history -->
+                            <div class="header__search-history">
+                                <h3 class="history-header">Lịch sử tìm kiếm</h3>
+                                <ul class="history-list">
+                                    <li class="history-item">
+                                        <a href="">Chưa có lịch sử tìm kiếm</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    
+
+                        <button class="header__search-btn">
+                            <i class="header__search-btn-icon fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart layout -->
+                    <div class="header__cart">
+                        <div class="header__cart-wrap">
+                            <a href="#" class="cart" onclick="toggleCartPopup()">
+                                <i class="header__cart-icon fa-solid fa-cart-shopping"></i>
+                                <span class="header__cart-count" id="header__cart-count">0</span>
+                            </a>
+                            
+
+                            <!-- no-cart: class: no-cart -->
+                            <div class="header__cart-list">
+                                <div class="header__cart-heading">
+                                    <h4>Sản phẩm đã thêm</h4>
+                                </div>
+                                <div class="header__cart-select-option">
+                                    <div class="select-option">
+                                        <input type="radio" id="usehere" name="orderType" checked/>
+                                        <label for="">Dùng tại quán</label>
+                                    </div>
+                                    <div class="select-option">
+                                        <input type="radio" id="takeaway" name="orderType"/>
+                                        <label for="">Đặt mang về</label>
+                                    </div>
+                                </div>
+                                
+                                <img src="./assets/imgs/no_cart.png" alt="" class="no-cart-img">
+                                <span class="no-cart-msg">Chưa có sản phẩm</span>
+
+                                <ul class="header__cart-list-item">
+                                </ul>
+
+                                <div class="header__cart-sum">
+                                    <p class="header__cart-total">Tổng thanh toán: 0đ</p>
+                                    <a href="#" class="header__cart-view btn btn--primary">Đặt đơn</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <ul class="header__sort-bar">
+                <li class="header__sort-item">
+                    <a href="index.html" class="header__sort-link">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                        Đặt món Bàn 1
+                    </a>
+                </li>
+                <li class="header__sort-item header__sort-item--active">
+                    <a href="tracking.html" class="header__sort-link">
+                        <i class="fa-solid fa-bell"></i>
+                        Theo dõi đơn
+                    </a>
+                </li>
+                <li class="header__sort-item">
+                    <a href="pay.html" class="header__sort-link">
+                        <i class="fa-solid fa-wallet"></i>
+                        Thanh toán
+                    </a>
+                </li>
+            </ul>
+        </header>
+
+        <div class="app__container">
+            <div class="grid wide">
+                <div class="row sm-gutter app__content">
+                    <div class="col l-2 m-0 c-0">
+                        <nav class="category">
+                            <h3 class="category__heading">
+                                Danh mục
+                            </h3>
+            
+                            <ul class="category-list">
+                                <li class="category-item">
+                                    <a href="#instore" class="category-item__link">Đơn hàng dùng tại quán</a>
+                                </li>
+                                <li class="category-item">
+                                    <a href="#takeaway" class="category-item__link">Đơn hàng mang về</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    
+
+                    <div class="col l-10 m-12 c-12">
+                        <!-- Danh muc sp mobile -->
+                        <nav class="mobile-category">
+                            <nav class="mobile-category">
+                                <ul class="mobile-category__tracklist">
+                                    <li class="mobile-category__trackitem">
+                                        <a href="#instore" class="mobile-category__tracklink category-item-mobile-active"><span class="mobile-category__name">Đơn hàng dùng tại quán</span></a>
+                                    </li>
+                                    <li class="mobile-category__trackitem">
+                                        <a href="#takeaway" class="mobile-category__tracklink"><span class="mobile-category__name">Đơn hàng mang về</span></a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </nav>
+
+                        <div class="home-product">
+                            <div class="row sm-gutter">
+                                
+
+                                <!-- Đơn dùng tại quán -->
+                                <div id="instore" class="order-category">
+                                </div>
+                            
+                                <!-- Đơn hàng mang về -->
+                                <div id="takeaway" class="order-category">
+                                   
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="grid wide footer__content">
+                <div class="row">
+                    <div class="col l-2-4 m-4 c-6">
+                        <h3 class="footer__heading">Chăm sóc khách hàng</h3>
+                        <ul class="footer-list">
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Trung tâm trợ giúp</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Hướng dẫn mua hàng</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Hướng dẫn thanh toán</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col l-2-4 m-4 c-6">
+                        <h3 class="footer__heading">Về Pao Coffee</h3>
+                        <ul class="footer-list">
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Giới thiệu</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Tuyển dụng</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Điều khoản</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col l-2-4 m-4 c-6">
+                        <h3 class="footer__heading">Danh sách chi nhánh</h3>
+                        <ul class="footer-list">
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Pao Coffee Hà Giang</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Pao Coffee Tân Quang</a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">Trạm dừng nghỉ Pao 78</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col l-2-4 m-4 c-6">
+                        <h3 class="footer__heading">Theo dõi chúng tôi</h3>
+                        <ul class="footer-list">
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">
+                                    <i class="footer-item__icon fa-brands fa-facebook"></i>
+                                    Facebook
+                                </a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">
+                                    <i class="footer-item__icon fa-brands fa-instagram"></i>
+                                    Instagram
+                                </a>
+                            </li>
+                            <li class="footer-item">
+                                <a href="" class="footer-item__link">
+                                    <i class="footer-item__icon fa-brands fa-linkedin"></i>
+                                    LinkedIn
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col l-2-4 m-8 c-12">
+                        <h3 class="footer__heading">Gửi ý kiến phản hồi</h3>
+                        <div class="footer__download">
+                            <img src="assets/imgs/QRfeedback.png" alt="Download QR" class="footer__download-qr">
+                            <div class="footer__download-apps">
+                                <a href="" class="footer__download-apps-img-link">
+                                    <img src="assets/imgs/messenger.png" alt="Messenger" class="footer__download-apps-img">
+                                </a>
+                                <a href="" class="footer__download-apps-img-link">
+                                    <img src="assets/imgs/zalo.png" alt="Zalo" class="footer__download-apps-img">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <div class="grid wide">
+                    <p class="footer__text">© 2025 - Phát triển bởi Nguyễn Hạnh Phương</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

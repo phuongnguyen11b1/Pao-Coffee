@@ -1,0 +1,2 @@
+D:/Workspace/VS code/Thesis/PaoCoffee - Backup(nodb) - for ws/pao_coffee_app/android/app/.cxx/Debug/691boie3/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/Workspace/VS code/Thesis/PaoCoffee - Backup(nodb) - for ws/pao_coffee_app/android/app/.cxx/Debug/691boie3/armeabi-v7a/CMakeFiles/rebuild_cache.dir
